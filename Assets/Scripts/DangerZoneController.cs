@@ -58,7 +58,10 @@ public class DangerZoneController : MonoBehaviour
 
         if (missileLauncher != null && playerTransform != null)
         {
-            missileLauncher.Launch(playerTransform);
+            if (!missileLauncher.HasActiveMissile())
+            {
+                missileLauncher.Launch(playerTransform);
+            }
         }
 
         activeCountdown = null;

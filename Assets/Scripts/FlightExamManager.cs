@@ -13,10 +13,7 @@ public class FlightExamManager : MonoBehaviour
 
     void Start()
     {
-        if (statusText != null)
-        {
-            statusText.text = "Safe Zone";
-        }
+        SetStatus("Safe Zone", Color.green);
     }
 
     public void MarkTakeoff()
@@ -27,11 +24,7 @@ public class FlightExamManager : MonoBehaviour
     public void EnterDangerZone()
     {
         hasEnteredDangerZone = true;
-
-        if (statusText != null)
-        {
-            statusText.text = "Entered a Dangerous Zone!";
-        }
+        SetStatus("Entered a Dangerous Zone!", Color.red);
     }
 
     public void ExitDangerZone()
@@ -41,10 +34,7 @@ public class FlightExamManager : MonoBehaviour
             threatCleared = true;
         }
 
-        if (statusText != null)
-        {
-            statusText.text = "Threat Cleared - Proceed to Landing";
-        }
+        SetStatus("Threat Cleared - Proceed to Landing", Color.yellow);
     }
 
     public void FailMission()
@@ -52,10 +42,7 @@ public class FlightExamManager : MonoBehaviour
         missionFailed = true;
         missionComplete = false;
 
-        if (statusText != null)
-        {
-            statusText.text = "Mission Failed!";
-        }
+        SetStatus("Mission Failed!", Color.red);
     }
 
     public void CompleteMission()
@@ -63,18 +50,11 @@ public class FlightExamManager : MonoBehaviour
         if (CanLand())
         {
             missionComplete = true;
-
-            if (statusText != null)
-            {
-                statusText.text = "Mission Complete!";
-            }
+            SetStatus("Mission Complete!", Color.green);
         }
         else
         {
-            if (statusText != null)
-            {
-                statusText.text = "Landing Not Allowed Yet";
-            }
+            SetStatus("Landing Not Allowed Yet", new Color(1f, 0.5f, 0f)); // turuncu
         }
     }
 
@@ -83,8 +63,16 @@ public class FlightExamManager : MonoBehaviour
         return hasTakenOff && hasEnteredDangerZone && threatCleared && !missionFailed;
     }
 
-    public bool IsMissionFailed()
+    private void SetStatus(string message, Color color)
     {
-        return missionFailed;
+        if (statusText != null)
+        {
+            statusText.text = message;
+            statusText.color = color;
+        }
+    }
+    public bool IsMissionComplete()
+    {
+        return missionComplete;
     }
 }
